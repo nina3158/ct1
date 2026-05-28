@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Printing layouts */
+@media print {
+  /* Hide the normal application GUI */
+  #root-app-layout, .no-print, nav, button, header, .fixed-action-buttons {
+    display: none !important;
+  }
+  
+  /* Make sure printing container is visible and occupies full width */
+  #print-area {
+    display: block !important;
+    visibility: visible !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-family: Georgia, Garamond, serif, STSong, SimSun; /* Traditional classical test paper text style */
+  }
+
+  /* Highlighting math elements or bold parts beautifully */
+  .print-highlight {
+    background-color: transparent !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+  }
+
+  /* Avoid splitting a question across pages */
+  .print-card {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-bottom: 24px !important;
+    border-bottom: 1px dashed #d1d5db !important;
+    padding-bottom: 24px !important;
+  }
+
+  .print-page-header {
+    border-bottom: 2px double #000000 !important;
+    margin-bottom: 24px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .print-page-break {
+    page-break-before: always !important;
+    break-before: always !important;
+  }
+}
+
+/* Hide print area when not printing in normal browser preview window */
+@media screen {
+  #print-area {
+    display: none;
+  }
+}
+
+/* Scrollbars for smoother layout feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
